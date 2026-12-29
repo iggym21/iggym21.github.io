@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !!window.WebGL2RenderingContext) document.documentElement.classList.add('live');</script>
+  <script>document.documentElement.classList.add('js'); if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !!window.WebGL2RenderingContext) document.documentElement.classList.add('live');</script>
   <title>Ignatius Martin — Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1354,6 +1354,12 @@
       statValues.forEach(el => { el.textContent = el.dataset.target + (el.dataset.suffix || ''); });
     });
   </script>
-  <script type="module" src="assets/signals.js" onerror="document.documentElement.classList.remove('live'); window.ScrollTrigger &amp;&amp; ScrollTrigger.refresh()"></script>
+  <script>
+    // The 3D flight is for computers only. Phones and tablets keep the original hero and never download it.
+    if (document.documentElement.classList.contains('live')) import('./assets/signals.js').catch(() => {
+      document.documentElement.classList.remove('live');
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  </script>
 </body>
 </html>
