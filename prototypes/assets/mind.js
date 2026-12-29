@@ -1,7 +1,7 @@
-import * as T from './three.bundle.js';
+import * as T from '../../assets/three.bundle.js';
 import { icosphere, cerebrum, cerebellum } from './brain.js';
 import { FOLDS } from './folds.js';
-import { runStage, loadImage, pixels, webgl2, goFlat, reduced, small, clamp, ss, lerp } from './stage.js';
+import { runStage, loadImage, pixels, webgl2, goFlat, reduced, small, clamp, ss, lerp } from '../../assets/stage.js';
 import { drawPanel, PANELS } from './panels.js';
 
 const GOLD = new T.Color('#ffc566'), ICE = new T.Color('#8fe3ff'), EMBER = new T.Color('#ff7a4d'), DEEP = new T.Color('#04100f');
@@ -101,7 +101,7 @@ function neuronForest(path, count, sides) {
 async function boot() {
   if (reduced.matches) return goFlat('reduced motion is on');
   if (!webgl2()) return goFlat('WebGL 2 is unavailable');
-  const [photo, depth] = await Promise.all([loadImage('assets/photo.jpg'), loadImage('assets/photo-depth.png')]);
+  const [photo, depth] = await Promise.all([loadImage('../assets/photo.jpg'), loadImage('assets/photo-depth.png')]);
   const stage = document.getElementById('stage'), track = document.getElementById('track'), canvas = document.getElementById('gl');
   const gl = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   gl.setClearColor(DEEP.clone().convertSRGBToLinear(), 1); // the composer clears in linear space

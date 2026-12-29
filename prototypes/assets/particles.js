@@ -1,5 +1,5 @@
-import * as T from './three.bundle.js';
-import { runStage, loadImage, pixels, webgl2, goFlat, reduced, small, clamp, ss, lerp } from './stage.js';
+import * as T from '../../assets/three.bundle.js';
+import { runStage, loadImage, pixels, webgl2, goFlat, reduced, small, clamp, ss, lerp } from '../../assets/stage.js';
 
 let seed = 5; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), RR = (a, b) => a + (b - a) * R();
 const SIDE = small ? 190 : 340, N = SIDE * SIDE;                       // 36,100 or 115,600 particles
